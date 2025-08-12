@@ -56,7 +56,19 @@ export class TurfDetailsComponent implements OnInit {
   }
   
   isSlotBooked(slot: string): boolean {
-    return this.bookedSlots.has(slot);
+    if (this.bookedSlots.has(slot)) {
+      return true;
+    }
+
+    if (this.selectedDate && this.formatDate(this.selectedDate) === this.formatDate(this.todaysDate)) {
+      const slotStartHour = parseInt(slot.split(':')[0], 10);
+      const currentHour = new Date().getHours();
+      if (slotStartHour <= currentHour) {
+        return true;
+      }
+    }
+
+    return false;
   }
 
   selectSlot(slot: string) {

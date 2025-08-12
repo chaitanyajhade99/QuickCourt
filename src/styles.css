@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;4G00;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
 :root {
   --primary-color: #007bff;
@@ -13,6 +13,8 @@
   --text-primary-color: #212529;
   --text-secondary-color: #495057;
   --text-light-color: #6c757d;
+  --disabled-bg-color: #e9ecef;
+  --disabled-text-color: #6c757d;
 
   --border-radius: 8px;
   --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
@@ -30,6 +32,8 @@ body.theme-dark {
   --text-primary-color: #e9ecef;
   --text-secondary-color: #adb5bd;
   --text-light-color: #868e96;
+  --disabled-bg-color: #3a3f44;
+  --disabled-text-color: #868e96;
   
   --box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
@@ -44,6 +48,7 @@ body {
   background-color: var(--bg-color);
   color: var(--text-secondary-color);
   transition: background-color 0.2s, color 0.2s;
+  overflow-x: hidden;
 }
 
 .container {
@@ -82,7 +87,32 @@ body {
 }
 
 .btn:disabled {
-  background-color: #ccc;
+  background-color: var(--disabled-bg-color);
+  color: var(--disabled-text-color);
   cursor: not-allowed;
   transform: none;
+}
+
+body.theme-dark .mat-mdc-form-field-focus-overlay {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+body.theme-dark .mdc-text-field--outlined .mdc-notched-outline__leading,
+body.theme-dark .mdc-text-field--outlined .mdc-notched-outline__notch,
+body.theme-dark .mdc-text-field--outlined .mdc-notched-outline__trailing {
+  border-color: var(--border-color) !important;
+}
+
+body.theme-dark .mat-mdc-input-element {
+  color: var(--text-primary-color) !important;
+}
+
+body.theme-dark .mdc-text-field--outlined .mdc-floating-label,
+body.theme-dark .mat-mdc-select-arrow,
+body.theme-dark .mat-datepicker-toggle {
+  color: var(--text-secondary-color) !important;
+}
+
+body.theme-dark .mat-mdc-select-value {
+    color: var(--text-primary-color);
 }

@@ -10,7 +10,7 @@ import { AuthService } from './auth.service';
 export class BookingService {
   private bookings = new BehaviorSubject<any[]>([]);
   bookings$ = this.bookings.asObservable();
-  
+
   private pendingBooking: any = null;
 
   constructor(
@@ -24,7 +24,7 @@ export class BookingService {
   private updateLocalStorage(bookings: any[]) {
     localStorage.setItem('bookings', JSON.stringify(bookings));
   }
-  
+
   getBookedSlots(turfId: number, date: string): string[] {
     const currentBookings = this.bookings.getValue();
     return currentBookings
@@ -61,12 +61,12 @@ export class BookingService {
   confirmPendingBooking(): number {
     const allBookings = this.bookings.getValue();
     const bookingId = allBookings.length > 0 ? Math.max(...allBookings.map(b => b.id || 0)) + 1 : 1;
-    
+
     this.pendingBooking.id = bookingId;
     this.addBooking(this.pendingBooking);
-    
+
     this.notificationService.sendBookingConfirmationSms(this.pendingBooking);
-    
+
     this.pendingBooking = null;
     return bookingId;
   }
@@ -75,11 +75,11 @@ export class BookingService {
     const booking = this.bookings.getValue().find(b => b.id === id);
     return of(booking);
   }
-  
+
   getBookingsByDate(date: string) {
     return this.bookings.getValue().filter(b => b.date === date);
   }
-  
+
   getUserBookings(userId: number): Observable<any[]> {
     return this.bookings$.pipe(
       map(bookings => bookings.filter(b => b.userId === userId))
@@ -109,5 +109,11 @@ export class BookingService {
     currentBookings = currentBookings.filter(b => b.id !== booking.id);
     this.bookings.next(currentBookings);
     this.updateLocalStorage(currentBookings);
+  }
+
+  getTotalBookings(): Observable<number> {
+      return this.bookings$.pipe(
+          map(bookings => bookings.filter(b => !b.isBlocked).length)
+      );
   }
 }

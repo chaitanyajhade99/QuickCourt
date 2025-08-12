@@ -2,10 +2,11 @@
   <nav class="container">
     <a class="logo" routerLink="/">
       <ng-lottie [options]="lottieOptions"></ng-lottie>
-      <span>Turf Booker</span>
+      <span>QuickCourt</span>
     </a>
     <ul class="nav-links">
       <ng-container *ngIf="currentUser$ | async as user; else guestView">
+        <li *ngIf="user.role === 'super-admin'"><a routerLink="/admin-panel">Super Admin</a></li>
         <li *ngIf="user.role === 'admin'"><a routerLink="/admin">Admin Panel</a></li>
         <li><a routerLink="/my-bookings">My Bookings</a></li>
         <li><span class="welcome-text">Welcome, {{ user.email }}!</span></li>

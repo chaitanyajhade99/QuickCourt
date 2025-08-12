@@ -22,7 +22,7 @@ export class TurfListComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.turfs$ = this.turfService.getTurfs();
+    this.turfs$ = this.turfService.getVisibleTurfs();
   }
 
   ngAfterViewInit(): void {
@@ -37,7 +37,7 @@ export class TurfListComponent implements OnInit {
       renderer: 'svg',
       loop: true,
       autoplay: true,
-      path: 'assets/Soccer Ball.json' // <-- Replace with your JSON path
+      path: 'assets/Soccer Ball.json' 
     });
 
     const rightAnim = lottie.loadAnimation({

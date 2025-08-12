@@ -7,12 +7,12 @@
     <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
       
       <div class="form-group">
-        <label for="email">Email / Admin Username</label>
+        <label for="email">Email / Username</label>
         <input 
           type="text" 
           id="email" 
           formControlName="email" 
-          placeholder="e.g., admin or user@example.com">
+          placeholder="e.g., fowner or user@example.com">
       </div>
       
       <div class="form-group">
@@ -21,7 +21,7 @@
           type="password" 
           id="password" 
           formControlName="password" 
-          placeholder="e.g., admin123">
+          placeholder="e.g., fowner123">
       </div>
       
       <!-- This div will only show if there is a login error -->

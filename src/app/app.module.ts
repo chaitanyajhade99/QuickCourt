@@ -30,6 +30,15 @@ import { AdminTurfManagementComponent } from './components/admin-turf-management
 import { LottieModule } from 'ngx-lottie';
 import player from 'lottie-web';
 
+import { AdminLayoutComponent } from './components/admin-layout/admin-layout.component';
+import { AdminNewDashboardComponent } from './components/admin-new-dashboard/admin-new-dashboard.component';
+import { AdminFacilityApprovalComponent } from './components/admin-facility-approval/admin-facility-approval.component';
+import { AdminUserManagementComponent } from './components/admin-user-management/admin-user-management.component';
+import { AdminReportsComponent } from './components/admin-reports/admin-reports.component';
+import { AdminProfileComponent } from './components/admin-profile/admin-profile.component';
+
+import { NgChartsModule } from 'ng2-charts';
+
 export function playerFactory() {
   return player;
 }
@@ -44,7 +53,13 @@ export function playerFactory() {
     AdminDashboardComponent,
     PaymentComponent,
     BookingConfirmationComponent,
-    AdminTurfManagementComponent
+    AdminTurfManagementComponent,
+    AdminLayoutComponent,
+    AdminNewDashboardComponent,
+    AdminFacilityApprovalComponent,
+    AdminUserManagementComponent,
+    AdminReportsComponent,
+    AdminProfileComponent
   ],
   imports: [
     BrowserModule,
@@ -62,7 +77,8 @@ export function playerFactory() {
     MatCardModule,
     MatButtonModule,
     MatToolbarModule,
-    MatIconModule
+    MatIconModule,
+    NgChartsModule
   ],
   providers: [],
   bootstrap: [AppComponent]
